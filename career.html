@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Explorer — AI Career Roadmap Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">AI Career Roadmap Generator</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-page="index.html">Home</a></li>
+      <li><a href="career.html" data-page="career.html">Career Explorer</a></li>
+      <li><a href="roadmap.html" data-page="roadmap.html">Roadmaps</a></li>
+      <li><a href="resources.html" data-page="resources.html">Resources</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Career Explorer</p>
+      <h2>Which path fits you?</h2>
+      <p>Every card links straight to a stage-by-stage roadmap. Pick one to see the full path.</p>
+    </div>
+    <div class="flex gap-12 mb-24" id="filterBar" style="flex-wrap:wrap;">
+      <button class="btn btn-secondary btn-sm filter-btn active" data-demand="all">All</button>
+      <button class="btn btn-secondary btn-sm filter-btn" data-demand="Very High">Very High Demand</button>
+      <button class="btn btn-secondary btn-sm filter-btn" data-demand="High">High Demand</button>
+    </div>
+    <div class="grid grid-3" id="careerGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+    <span>© 2026 AI Career Roadmap Generator — Student Mini Project</span>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+  let allCareers = [];
+
+  function render(list) {
+    const grid = document.getElementById("careerGrid");
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No careers match this filter.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map((c) => `
+      <a href="roadmap.html?id=${c.id}" class="card career-card accent-${c.accent}">
+        <div class="accent-bar"></div>
+        <h3>${c.name}</h3>
+        <p class="tagline">${c.description}</p>
+        <span class="badge badge-${c.accent}">${c.demand} Demand</span>
+        <div class="meta"><span>${c.skillsCount} core skills</span><span>${c.avgSalary}</span></div>
+      </a>
+    `).join("");
+  }
+
+  (async function () {
+    allCareers = await loadJSON("careers");
+    render(allCareers);
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const demand = btn.dataset.demand;
+        render(demand === "all" ? allCareers : allCareers.filter((c) => c.demand === demand));
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  { "id": "p1", "careerId": "ai-engineer", "title": "Spam Email Classifier", "difficulty": "Beginner", "description": "Train a text classifier to separate spam from genuine emails using Scikit-learn." },
+  { "id": "p2", "careerId": "ai-engineer", "title": "Image Caption Generator", "difficulty": "Advanced", "description": "Combine a CNN and a transformer to generate captions for images." },
+  { "id": "p3", "careerId": "data-scientist", "title": "Sales Trend Dashboard", "difficulty": "Beginner", "description": "Clean a retail dataset and build an interactive dashboard showing sales trends." },
+  { "id": "p4", "careerId": "data-scientist", "title": "Customer Churn Prediction", "difficulty": "Intermediate", "description": "Predict which customers are likely to leave using classification models." },
+  { "id": "p5", "careerId": "web-developer", "title": "Personal Portfolio Site", "difficulty": "Beginner", "description": "Build and deploy a responsive portfolio using HTML, CSS, and JavaScript." },
+  { "id": "p6", "careerId": "web-developer", "title": "Task Management App", "difficulty": "Intermediate", "description": "Build a full CRUD app with React frontend and a Node.js REST API." },
+  { "id": "p7", "careerId": "cyber-security", "title": "Home Network Security Audit", "difficulty": "Beginner", "description": "Scan and document vulnerabilities in a home network setup." },
+  { "id": "p8", "careerId": "cyber-security", "title": "Capture The Flag Writeups", "difficulty": "Intermediate", "description": "Solve and document CTF challenges covering web, crypto, and forensics." },
+  { "id": "p9", "careerId": "cloud-engineer", "title": "Auto-Scaling Web App", "difficulty": "Intermediate", "description": "Deploy a web app on AWS with auto-scaling and load balancing." },
+  { "id": "p10", "careerId": "cloud-engineer", "title": "Infrastructure as Code Template", "difficulty": "Advanced", "description": "Write reusable Terraform modules for a multi-tier application." },
+  { "id": "p11", "careerId": "fullstack-developer", "title": "E-commerce Storefront", "difficulty": "Intermediate", "description": "Build a storefront with product listings, cart, and checkout flow." },
+  { "id": "p12", "careerId": "fullstack-developer", "title": "Real-Time Chat App", "difficulty": "Advanced", "description": "Build a chat application with real-time messaging and user auth." }
+]

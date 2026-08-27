@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — AI Career Roadmap Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">AI Career Roadmap Generator</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-page="index.html">Home</a></li>
+      <li><a href="career.html" data-page="career.html">Career Explorer</a></li>
+      <li><a href="roadmap.html" data-page="roadmap.html">Roadmaps</a></li>
+      <li><a href="resources.html" data-page="resources.html">Resources</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Resources</p>
+      <h2 id="pageTitle">Learning resources</h2>
+      <p id="pageSubtitle">Courses, docs, and videos mapped to the skills in each roadmap.</p>
+    </div>
+    <div class="form-group" style="max-width:320px;">
+      <label for="careerSelect">Filter by career</label>
+      <select id="careerSelect">
+        <option value="all">All careers</option>
+      </select>
+    </div>
+    <div class="grid grid-3 mt-24" id="resourceGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+    <span>© 2026 AI Career Roadmap Generator — Student Mini Project</span>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const careerParam = params.get("career");
+
+  function typeAccent(type) {
+    if (type === "Course") return "green";
+    if (type === "Book") return "orange";
+    return "lavender";
+  }
+
+  (async function () {
+    const [careers, roadmaps, resources] = await Promise.all([
+      loadJSON("careers"), loadJSON("roadmaps"), loadJSON("resources"),
+    ]);
+
+    const select = document.getElementById("careerSelect");
+    careers.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = c.name;
+      select.appendChild(opt);
+    });
+    if (careerParam && careers.some((c) => c.id === careerParam)) {
+      select.value = careerParam;
+      const career = careers.find((c) => c.id === careerParam);
+      document.getElementById("pageTitle").textContent = `Resources for ${career.name}`;
+    }
+
+    function skillsForCareer(careerId) {
+      if (careerId === "all") return null;
+      const stages = roadmaps[careerId] || [];
+      return new Set(stages.flatMap((s) => s.skills));
+    }
+
+    function render() {
+      const careerId = select.value;
+      const selectedCareer = careers.find((c) => c.id === careerId);
+      document.getElementById("pageTitle").textContent = selectedCareer ? `Resources for ${selectedCareer.name}` : "Learning resources";
+
+      const skillSet = skillsForCareer(careerId);
+      const filtered = skillSet ? resources.filter((r) => skillSet.has(r.skillTag)) : resources;
+
+      const grid = document.getElementById("resourceGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No resources found for this career yet.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((r) => `
+        <div class="card">
+          <span class="badge badge-${typeAccent(r.type)} mb-16">${r.type}</span>
+          <h3 style="font-size:1.05rem;">${r.title}</h3>
+          <p class="tagline">${r.provider}</p>
+          <p class="caption mt-8">Skill: ${r.skillTag}</p>
+        </div>
+      `).join("");
+    }
+
+    select.addEventListener("change", render);
+    render();
+  })();
+</script>
+</body>
+</html>

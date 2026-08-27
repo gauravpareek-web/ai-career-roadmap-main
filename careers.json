@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ai-engineer",
+    "name": "AI Engineer",
+    "accent": "green",
+    "tagline": "Build systems that learn from data",
+    "description": "Design, train, and deploy machine learning models that power real products — from recommendation engines to language models.",
+    "avgSalary": "₹8–18 LPA",
+    "demand": "Very High",
+    "skillsCount": 9
+  },
+  {
+    "id": "data-scientist",
+    "name": "Data Scientist",
+    "accent": "orange",
+    "tagline": "Turn raw data into decisions",
+    "description": "Analyze large datasets, build statistical models, and communicate insights that drive business and research decisions.",
+    "avgSalary": "₹7–15 LPA",
+    "demand": "High",
+    "skillsCount": 8
+  },
+  {
+    "id": "web-developer",
+    "name": "Web Developer",
+    "accent": "lavender",
+    "tagline": "Build the interfaces people use daily",
+    "description": "Create fast, accessible websites and web apps using modern frontend and backend frameworks.",
+    "avgSalary": "₹4–10 LPA",
+    "demand": "High",
+    "skillsCount": 7
+  },
+  {
+    "id": "cyber-security",
+    "name": "Cyber Security Analyst",
+    "accent": "green",
+    "tagline": "Defend systems before attackers find them",
+    "description": "Identify vulnerabilities, monitor threats, and secure infrastructure against attacks.",
+    "avgSalary": "₹5–12 LPA",
+    "demand": "Very High",
+    "skillsCount": 8
+  },
+  {
+    "id": "cloud-engineer",
+    "name": "Cloud Engineer",
+    "accent": "orange",
+    "tagline": "Run infrastructure that scales",
+    "description": "Design and manage cloud infrastructure, automate deployments, and keep systems reliable at scale.",
+    "avgSalary": "₹6–14 LPA",
+    "demand": "High",
+    "skillsCount": 7
+  },
+  {
+    "id": "fullstack-developer",
+    "name": "Full Stack Developer",
+    "accent": "lavender",
+    "tagline": "Own the product end to end",
+    "description": "Work across frontend, backend, and databases to ship complete features independently.",
+    "avgSalary": "₹5–12 LPA",
+    "demand": "High",
+    "skillsCount": 9
+  }
+]

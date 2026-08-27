@@ -1,0 +1,38 @@
+{
+  "ai-engineer": [
+    { "stage": "Foundations", "duration": "6–8 weeks", "skills": ["Python", "Linear Algebra", "Statistics"] },
+    { "stage": "Core Machine Learning", "duration": "8 weeks", "skills": ["Scikit-learn", "Model Evaluation", "Feature Engineering"] },
+    { "stage": "Deep Learning", "duration": "8 weeks", "skills": ["PyTorch", "Neural Networks", "Transformers"] },
+    { "stage": "Deployment", "duration": "4 weeks", "skills": ["APIs", "Docker", "Model Serving"] }
+  ],
+  "data-scientist": [
+    { "stage": "Foundations", "duration": "6 weeks", "skills": ["Python", "Statistics", "SQL"] },
+    { "stage": "Data Handling", "duration": "6 weeks", "skills": ["Pandas", "Data Cleaning", "Visualization"] },
+    { "stage": "Modeling", "duration": "8 weeks", "skills": ["Regression", "Classification", "Time Series"] },
+    { "stage": "Communication", "duration": "3 weeks", "skills": ["Dashboards", "Storytelling with Data"] }
+  ],
+  "web-developer": [
+    { "stage": "Foundations", "duration": "4 weeks", "skills": ["HTML", "CSS", "JavaScript"] },
+    { "stage": "Frontend", "duration": "6 weeks", "skills": ["React", "Responsive Design", "State Management"] },
+    { "stage": "Backend", "duration": "6 weeks", "skills": ["Node.js", "REST APIs", "Databases"] },
+    { "stage": "Deployment", "duration": "2 weeks", "skills": ["Git", "Hosting", "CI Basics"] }
+  ],
+  "cyber-security": [
+    { "stage": "Foundations", "duration": "6 weeks", "skills": ["Networking", "Operating Systems", "Linux"] },
+    { "stage": "Security Basics", "duration": "6 weeks", "skills": ["Cryptography", "Threat Modeling"] },
+    { "stage": "Offensive Security", "duration": "6 weeks", "skills": ["Penetration Testing", "Vulnerability Scanning"] },
+    { "stage": "Defensive Security", "duration": "4 weeks", "skills": ["SIEM Tools", "Incident Response"] }
+  ],
+  "cloud-engineer": [
+    { "stage": "Foundations", "duration": "4 weeks", "skills": ["Linux", "Networking", "Bash"] },
+    { "stage": "Cloud Platforms", "duration": "6 weeks", "skills": ["AWS", "Compute & Storage", "IAM"] },
+    { "stage": "Automation", "duration": "6 weeks", "skills": ["Terraform", "CI/CD"] },
+    { "stage": "Reliability", "duration": "4 weeks", "skills": ["Monitoring", "Scaling"] }
+  ],
+  "fullstack-developer": [
+    { "stage": "Foundations", "duration": "4 weeks", "skills": ["HTML", "CSS", "JavaScript"] },
+    { "stage": "Frontend", "duration": "6 weeks", "skills": ["React", "State Management"] },
+    { "stage": "Backend", "duration": "6 weeks", "skills": ["Node.js", "Express", "REST APIs"] },
+    { "stage": "Database & Deployment", "duration": "5 weeks", "skills": ["SQL/NoSQL", "Git", "Hosting"] }
+  ]
+}

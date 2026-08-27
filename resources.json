@@ -1,0 +1,22 @@
+[
+  { "id": "r1", "title": "Python for Everybody", "type": "Course", "provider": "Coursera", "skillTag": "Python" },
+  { "id": "r2", "title": "Linear Algebra Essence", "type": "Video Series", "provider": "YouTube", "skillTag": "Linear Algebra" },
+  { "id": "r3", "title": "Statistics with Python", "type": "Course", "provider": "Khan Academy", "skillTag": "Statistics" },
+  { "id": "r4", "title": "Hands-On Scikit-learn", "type": "Book", "provider": "O'Reilly", "skillTag": "Scikit-learn" },
+  { "id": "r5", "title": "PyTorch Official Tutorials", "type": "Docs", "provider": "PyTorch.org", "skillTag": "PyTorch" },
+  { "id": "r6", "title": "Neural Networks from Scratch", "type": "Video Series", "provider": "YouTube", "skillTag": "Neural Networks" },
+  { "id": "r7", "title": "Attention Is All You Need — Explained", "type": "Article", "provider": "Blog", "skillTag": "Transformers" },
+  { "id": "r8", "title": "Docker for Beginners", "type": "Course", "provider": "Udemy", "skillTag": "Docker" },
+  { "id": "r9", "title": "SQL for Data Analysis", "type": "Course", "provider": "Mode Analytics", "skillTag": "SQL" },
+  { "id": "r10", "title": "Pandas Official Guide", "type": "Docs", "provider": "Pandas.pydata.org", "skillTag": "Pandas" },
+  { "id": "r11", "title": "Storytelling with Data", "type": "Book", "provider": "Cole Nussbaumer", "skillTag": "Storytelling with Data" },
+  { "id": "r12", "title": "The Odin Project", "type": "Course", "provider": "TheOdinProject.com", "skillTag": "HTML" },
+  { "id": "r13", "title": "React Official Docs", "type": "Docs", "provider": "React.dev", "skillTag": "React" },
+  { "id": "r14", "title": "Node.js Crash Course", "type": "Video Series", "provider": "YouTube", "skillTag": "Node.js" },
+  { "id": "r15", "title": "Practical Networking", "type": "Course", "provider": "PracticalNetworking.net", "skillTag": "Networking" },
+  { "id": "r16", "title": "TryHackMe Pathways", "type": "Platform", "provider": "TryHackMe", "skillTag": "Penetration Testing" },
+  { "id": "r17", "title": "AWS Cloud Practitioner", "type": "Course", "provider": "AWS Skill Builder", "skillTag": "AWS" },
+  { "id": "r18", "title": "Terraform Up & Running", "type": "Book", "provider": "O'Reilly", "skillTag": "Terraform" },
+  { "id": "r19", "title": "Git & GitHub Crash Course", "type": "Video Series", "provider": "YouTube", "skillTag": "Git" },
+  { "id": "r20", "title": "Express.js Guide", "type": "Docs", "provider": "ExpressJS.com", "skillTag": "Express" }
+]

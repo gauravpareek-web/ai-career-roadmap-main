@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap — AI Career Roadmap Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">AI Career Roadmap Generator</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-page="index.html">Home</a></li>
+      <li><a href="career.html" data-page="career.html">Career Explorer</a></li>
+      <li><a href="roadmap.html" data-page="roadmap.html">Roadmaps</a></li>
+      <li><a href="resources.html" data-page="resources.html">Resources</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- Generator: shown when no career is selected -->
+<section class="section bg-cream" id="generatorSection">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Roadmap Generator</p>
+      <h2>Choose a career to generate its roadmap</h2>
+      <p>Select any path below to see it broken into stages, skills, and timelines.</p>
+    </div>
+    <div class="grid grid-3" id="pickerGrid"></div>
+  </div>
+</section>
+
+<!-- Roadmap view: shown when ?id= is present -->
+<section class="section bg-white hidden" id="roadmapSection">
+  <div class="container">
+    <a href="roadmap.html" class="caption">← Choose a different career</a>
+    <div class="section-head mt-16">
+      <p class="eyebrow" id="rmEyebrow">Roadmap</p>
+      <h2 id="rmTitle">—</h2>
+      <p id="rmDescription"></p>
+    </div>
+
+    <div class="card mb-24" id="loginBanner" style="display:none;">
+      <p>You're viewing this roadmap as a guest. <a href="register.html" style="color:var(--black); font-weight:600;">Create an account</a> to save your progress.</p>
+    </div>
+
+    <div class="flex-between mb-24" style="flex-wrap:wrap; gap:16px;">
+      <div style="flex:1; min-width:220px;">
+        <div class="progress-track"><div class="progress-fill" id="rmProgressFill" style="width:0%"></div></div>
+        <p class="caption mt-8" id="rmProgressLabel">0% complete</p>
+      </div>
+      <a href="#" class="btn btn-secondary btn-sm" id="rmResourcesLink">View Resources</a>
+    </div>
+
+    <div id="stagesContainer"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+    <span>© 2026 AI Career Roadmap Generator — Student Mini Project</span>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const careerId = params.get("id");
+
+  (async function () {
+    const [careers, roadmaps] = await Promise.all([loadJSON("careers"), loadJSON("roadmaps")]);
+
+    if (!careerId) {
+      // Show picker
+      const grid = document.getElementById("pickerGrid");
+      grid.innerHTML = careers.map((c) => `
+        <a href="roadmap.html?id=${c.id}" class="card career-card accent-${c.accent}">
+          <div class="accent-bar"></div>
+          <h3>${c.name}</h3>
+          <p class="tagline">${c.tagline}</p>
+          <span class="badge badge-${c.accent}">${c.skillsCount} skills</span>
+        </a>
+      `).join("");
+      return;
+    }
+
+    const career = careers.find((c) => c.id === careerId);
+    const stages = roadmaps[careerId];
+    if (!career || !stages) {
+      document.getElementById("generatorSection").classList.remove("hidden");
+      document.getElementById("pickerGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Career not found.</div>`;
+      return;
+    }
+
+    document.getElementById("generatorSection").classList.add("hidden");
+    document.getElementById("roadmapSection").classList.remove("hidden");
+    document.getElementById("rmTitle").textContent = `${career.name} Roadmap`;
+    document.getElementById("rmDescription").textContent = career.description;
+    document.getElementById("rmResourcesLink").href = `resources.html?career=${careerId}`;
+
+    const user = Auth.currentUser();
+    if (!user) document.getElementById("loginBanner").style.display = "block";
+
+    const totalSkills = stages.reduce((sum, s) => sum + s.skills.length, 0);
+
+    function completedSet() {
+      return user ? new Set(Progress.get(user.email)[careerId] || []) : new Set();
+    }
+
+    function renderProgress() {
+      const percent = user ? Progress.percentFor(user.email, careerId, totalSkills) : 0;
+      document.getElementById("rmProgressFill").style.width = `${percent}%`;
+      document.getElementById("rmProgressLabel").textContent = `${percent}% complete`;
+    }
+
+    function renderStages() {
+      const done = completedSet();
+      const container = document.getElementById("stagesContainer");
+      container.innerHTML = stages.map((stage, i) => `
+        <div class="stage-block">
+          <div class="stage-title">
+            <h3>Stage ${i + 1}: ${stage.stage}</h3>
+            <small>${stage.duration}</small>
+          </div>
+          ${stage.skills.map((skill) => `
+            <div class="skill-row ${done.has(skill) ? "done" : ""}">
+              <input type="checkbox" data-skill="${skill}" ${done.has(skill) ? "checked" : ""} ${user ? "" : "disabled"}>
+              <label>${skill}</label>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      container.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+        box.addEventListener("change", () => {
+          if (!user) return;
+          Progress.toggleSkill(user.email, careerId, box.dataset.skill);
+          renderProgress();
+          renderStages();
+        });
+      });
+    }
+
+    renderProgress();
+    renderStages();
+  })();
+</script>
+</body>
+</html>

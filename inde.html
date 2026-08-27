@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Roadmap Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">AI Career Roadmap Generator</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-page="index.html">Home</a></li>
+      <li><a href="career.html" data-page="career.html">Career Explorer</a></li>
+      <li><a href="roadmap.html" data-page="roadmap.html">Roadmaps</a></li>
+      <li><a href="resources.html" data-page="resources.html">Resources</a></li>
+      <li><a href="about.html" data-page="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container fade-up">
+    <p class="eyebrow">AI-Powered Career Planning</p>
+    <h1>Build Your Dream Career with AI</h1>
+    <p>Generate a personalized, stage-by-stage learning roadmap based on your interests, skills, and career goals — then track every skill as you complete it.</p>
+    <div class="flex gap-12">
+      <a href="career.html" class="btn btn-primary">Generate Roadmap</a>
+      <a href="about.html" class="btn btn-secondary">How It Works</a>
+    </div>
+  </div>
+</header>
+
+<section class="section bg-cream" id="careers">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Career Categories</p>
+      <h2>Pick a path, see the road ahead</h2>
+      <p>Six in-demand tech careers, each broken into a clear sequence of skills and milestones.</p>
+    </div>
+    <div class="grid grid-3" id="careerGrid"></div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Features</p>
+      <h2>Everything you need to plan your path</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card fade-up fade-up-1">
+        <div class="accent-bar accent-green"></div>
+        <h3>Personalized Roadmaps</h3>
+        <p class="tagline">Every roadmap is broken into stages with realistic timelines, so you always know what's next.</p>
+      </div>
+      <div class="card fade-up fade-up-2">
+        <div class="accent-bar accent-orange"></div>
+        <h3>Curated Resources</h3>
+        <p class="tagline">Hand-picked courses, docs, and videos mapped to each skill — no more guessing what to study.</p>
+      </div>
+      <div class="card fade-up fade-up-3">
+        <div class="accent-bar accent-lavender"></div>
+        <h3>Progress Tracking</h3>
+        <p class="tagline">Mark skills complete as you go and watch your progress bar fill up, stage by stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="flex-between" style="flex-wrap:wrap; gap:32px;">
+      <div style="max-width:480px;">
+        <p class="eyebrow">Roadmap Generator</p>
+        <h2 style="font-size:2rem; margin-bottom:16px;">Not sure where to start?</h2>
+        <p style="color:var(--text); margin-bottom:28px;">Choose a career you're curious about and we'll lay out every stage — from your first line of code to job-ready skills.</p>
+        <a href="career.html" class="btn btn-primary">Explore Careers</a>
+      </div>
+      <div class="card" style="flex:1; min-width:280px;">
+        <p class="badge badge-green mb-16">Example · AI Engineer</p>
+        <div class="skill-row"><input type="checkbox" checked disabled><label>Python</label></div>
+        <div class="skill-row"><input type="checkbox" checked disabled><label>Linear Algebra</label></div>
+        <div class="skill-row"><input type="checkbox" disabled><label>Scikit-learn</label></div>
+        <div class="skill-row"><input type="checkbox" disabled><label>PyTorch</label></div>
+        <div class="progress-track mt-16"><div class="progress-fill" style="width:50%"></div></div>
+        <p class="caption mt-8">2 of 4 skills complete</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Project Recommendations</p>
+      <h2>Learn by building, not just watching</h2>
+      <p>Each career path comes with hands-on project ideas so your learning turns into a portfolio.</p>
+    </div>
+    <div class="grid grid-3" id="projectPreview"></div>
+  </div>
+</section>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Certifications</p>
+      <h2>Milestones worth showing off</h2>
+      <p>Complete a full roadmap and mark it as a milestone on your profile — a clear signal of consistent progress.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="accent-bar accent-green"></div>
+        <h3>Stage Completion</h3>
+        <p class="tagline">Finish a stage and it's recorded on your profile automatically.</p>
+      </div>
+      <div class="card">
+        <div class="accent-bar accent-orange"></div>
+        <h3>Full Roadmap</h3>
+        <p class="tagline">Complete every stage in a career path to unlock a full-roadmap milestone.</p>
+      </div>
+      <div class="card">
+        <div class="accent-bar accent-lavender"></div>
+        <h3>Project Portfolio</h3>
+        <p class="tagline">Track which recommended projects you've built alongside your roadmap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Student Success Stories</p>
+      <h2>What learners are saying</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="testimonial-card">
+        <p>"I kept switching between YouTube playlists with no plan. Having the roadmap broken into stages finally gave me a sequence to follow."</p>
+        <div class="who"><span class="avatar">RS</span><div><strong>Riya S.</strong><br><small>B.Tech, CSE</small></div></div>
+      </div>
+      <div class="testimonial-card">
+        <p>"The project recommendations helped me build something I could actually show in interviews, instead of just certificates."</p>
+        <div class="who"><span class="avatar">AK</span><div><strong>Amit K.</strong><br><small>Final Year Student</small></div></div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Seeing the progress bar fill up kept me consistent in a way a plain to-do list never did."</p>
+        <div class="who"><span class="avatar">PJ</span><div><strong>Priya J.</strong><br><small>Career Switcher</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Is this roadmap generator free to use?</span><span class="faq-icon">+</span></div>
+      <p class="faq-a">Yes. All careers, roadmaps, and resources are free to browse and track.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Do I need an account to see roadmaps?</span><span class="faq-icon">+</span></div>
+      <p class="faq-a">You can browse careers and roadmaps without an account. You'll need to register to save your progress across visits.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Can I follow more than one career path at a time?</span><span class="faq-icon">+</span></div>
+      <p class="faq-a">Yes. Your progress is tracked separately for each career, so you can explore more than one in parallel.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Where do the resource recommendations come from?</span><span class="faq-icon">+</span></div>
+      <p class="faq-a">Each skill is mapped to a small set of well-known courses, docs, and videos, curated for this project.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>AI Career Roadmap Generator</h4>
+        <p style="font-size:0.88rem; max-width:280px;">An AI-assisted roadmap generator built to help students plan a tech career one stage at a time.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="career.html">Career Explorer</a></li>
+          <li><a href="roadmap.html">Roadmaps</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul class="footer-links">
+          <li><a href="login.html">Log In</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI Career Roadmap Generator — Student Mini Project</span>
+      <span>Built with HTML, CSS &amp; JavaScript</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+  (async function () {
+    const [careers, projects] = await Promise.all([loadJSON("careers"), loadJSON("projects")]);
+
+    const grid = document.getElementById("careerGrid");
+    grid.innerHTML = careers.map((c, i) => `
+      <a href="career.html?id=${c.id}" class="card career-card accent-${c.accent} fade-up fade-up-${(i % 4) + 1}">
+        <div class="accent-bar"></div>
+        <h3>${c.name}</h3>
+        <p class="tagline">${c.tagline}</p>
+        <span class="badge badge-${c.accent}">${c.demand} Demand</span>
+        <div class="meta"><span>${c.skillsCount} core skills</span><span>${c.avgSalary}</span></div>
+      </a>
+    `).join("");
+
+    const preview = document.getElementById("projectPreview");
+    preview.innerHTML = projects.slice(0, 3).map((p) => `
+      <div class="card">
+        <span class="badge badge-orange mb-16">${p.difficulty}</span>
+        <h3>${p.title}</h3>
+        <p class="tagline">${p.description}</p>
+      </div>
+    `).join("");
+  })();
+</script>
+</body>
+</html>
